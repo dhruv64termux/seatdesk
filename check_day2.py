@@ -1,3 +1,6 @@
+import logging
+logging.disable(logging.INFO)
+
 from fastapi.testclient import TestClient
 
 from load_seed import load

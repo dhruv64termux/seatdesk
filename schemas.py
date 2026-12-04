@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -49,3 +51,43 @@ class TripPage(BaseModel):
     total: int
     page: int
     limit: int
+
+
+
+class BookingIn(BaseModel):
+    trip_id: int
+    seats: int = Field(ge=1, le=6)
+
+
+class BookingOut(BaseModel):
+    id: int
+    trip_id: int
+    passenger_id: int
+    seats: int
+    amount_inr: int
+    status: str
+    created_at: str
+
+    model_config = {"from_attributes": True}
+
+
+class BookingPage(BaseModel):
+    items: list[BookingOut]
+    total: int
+    page: int
+    limit: int
+
+
+class StatusIn(BaseModel):
+    status: Literal["boarded", "completed"]  # anything else gives 422
+
+
+class CancelOut(BaseModel):
+    id: int
+    status: str
+    refund_inr: int
+
+
+class ReleaseOut(BaseModel):
+    released: int
+    booking_ids: list[int]
